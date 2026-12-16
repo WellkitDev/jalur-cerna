@@ -11,6 +11,7 @@
 <meta name="theme-color" content="#EEF2EF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F1519" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>try{var p=localStorage.getItem('jalurcerna:peran');if(p==='guru'||p==='murid')document.documentElement.dataset.akses=p}catch(e){}</script>
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}img{max-width:100%}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -258,10 +259,6 @@ table.ref td.num{font-family:var(--font-mono);font-size:.86rem;font-variant-nume
 .idcard .row.wide{grid-template-columns:minmax(0,1fr)}
 .idcard .row.wide dd{font-weight:400;font-size:.95rem}
 @media (max-width:460px){.idcard .row{grid-template-columns:minmax(0,1fr)}}
-.goals{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:4px;overflow:hidden;counter-reset:tp}
-.goals li{background:var(--sheet);padding:18px;display:grid;gap:8px;align-content:start;counter-increment:tp}
-.goals li::before{content:"TP " counter(tp);font-family:var(--font-mono);font-size:.72rem;font-weight:600;color:var(--accent);letter-spacing:.06em}
-@media (max-width:760px){.goals{grid-template-columns:minmax(0,1fr)}}
 
 /* sintaks */
 .phases{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--ink);border-radius:4px;overflow:hidden}
@@ -435,6 +432,50 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 .missed li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:.95rem;align-items:baseline}
 @media (max-width:520px){.missed li{grid-template-columns:minmax(0,1fr)}}
 
+/* cover & akses */
+.cover{min-height:calc(100svh - 49px);display:grid;align-items:center;padding-block:clamp(32px,6vw,72px);scroll-margin-top:48px}
+.cover-in{display:grid;justify-items:center;text-align:center;gap:16px;max-width:760px}
+.cover-sub{display:block;font-size:.55em;margin-top:.25em}
+.cover-logo{width:clamp(96px,22vw,132px);height:auto}
+.cover-id{margin:0;display:grid;gap:2px}
+.cover-id dt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.cover-id dd{margin:0;font-weight:700}
+.cover-id div:first-child dd{font-family:var(--font-display);font-stretch:112%;font-size:1.25rem}
+.akses{border-top:1px solid var(--rule);padding-top:20px;margin-top:8px;display:grid;gap:12px;justify-items:center;width:100%;max-width:420px}
+.akses-h{font-size:1rem;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.12em;font-stretch:100%;font-weight:600}
+.akses-pilih{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.akses-form{display:grid;gap:10px;width:100%;text-align:left}
+.akses-btn{min-height:36px;padding:6px 10px;font-size:.78rem;flex:none;gap:6px}
+.akses-lbl{font-family:var(--font-mono);font-size:.66rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
+/* penyaring tampilan per peran (bukan pengaman) */
+html:not([data-akses]) main>section:not(#cover),html:not([data-akses]) footer,html:not([data-akses]) .top .nav,html:not([data-akses]) #akses-keluar{display:none}
+html:not([data-akses="guru"]) [data-peran="guru"]{display:none!important}
+@media (max-width:520px){.akses-btn .akses-lbl{display:none}}
+
+/* CP, TP, LKPD kelompok, asesmen, rubrik */
+.h1{font-size:clamp(2.05rem,5.6vw,3.9rem)}
+h3.h4{font-family:var(--font-mono);font-size:.72rem;font-weight:600;font-stretch:100%;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);line-height:1.4}
+.tp-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.tp-list b{color:var(--accent);margin-right:4px}
+.ht{font:700 1.05rem/1.3 var(--font-body);text-transform:none;letter-spacing:0;color:var(--ink);margin:8px 0 0}
+.lkpd-k{max-width:none}
+.lkpd-k>h4{border-top:1px solid var(--rule);padding-top:14px}
+.lkpd-k>h4:first-child{border-top:0;padding-top:0}
+.lk-list{margin:0;padding-left:1.4rem;display:grid;gap:4px}
+.kasus{background:var(--paper);border-left:3px solid var(--accent);padding:12px 14px;border-radius:0 3px 3px 0}
+label.fl .pill{font-weight:500;margin-left:4px;white-space:nowrap}
+table.ref input,table.ref textarea,table.ref select{min-height:0}
+table.ref textarea{min-height:56px}
+table.ref select{min-width:4.5rem}
+.soal-list{display:grid;gap:28px;margin-top:20px}
+.soal{display:grid;gap:12px;max-width:820px;border-top:1px solid var(--rule);padding-top:20px}
+.obs-nama{max-width:420px}
+@media (max-width:560px){#observasi tbody td:nth-child(2),#observasi thead th:nth-child(2){display:none}#observasi table{min-width:0!important}}
+table.ref tr.grp th{background:var(--paper);font-family:var(--font-mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em}
+table.ref tfoot th,table.ref tfoot td{padding:12px 14px;border-top:2px solid var(--ink);text-align:left;font-weight:700}
+.rubrik{display:grid;gap:14px}
+.phase>*,.work>*,.lkpd>*,.sub>*{min-width:0}
+
 footer{border-top:1px solid var(--rule);padding-block:28px 44px;font-size:.88rem;color:var(--ink-2)}
 footer .wrap{display:grid;gap:6px}
 </style>
@@ -442,26 +483,108 @@ footer .wrap{display:grid;gap:6px}
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#materi" aria-label="Jalur Cerna, ke awal halaman">
+    <a class="brand" href="#cover" aria-label="Jalur Cerna, ke awal halaman">
       <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 1.5v5c0 3.2 7 2.2 7 6s-7 2-7 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
       <span>Jalur Cerna</span>
     </a>
     <nav class="nav" aria-label="Bagian halaman">
+      <a href="#cp">CP</a>
+      <a href="#atp">ATP</a>
+      <a href="#tp">TP</a>
       <a href="#materi">Materi</a>
       <a href="#model">Model PBL</a>
       <a href="#sintaks">Sintaks</a>
+      <a href="#kisi" data-peran="guru">Kisi-kisi</a>
+      <a href="#asesmen">Asesmen</a>
+      <a href="#rubrik" data-peran="guru">Rubrik</a>
       <a href="#kuis">Kuis</a>
     </nav>
+    <button class="btn akses-btn" type="button" id="akses-keluar"><span class="akses-lbl" id="akses-lbl"></span>Ganti akses</button>
   </div>
 </header>
 
 <main>
+<!-- ================= COVER ================= -->
+<section id="cover" class="cover" aria-labelledby="h-cover">
+  <div class="wrap cover-in">
+    <img class="cover-logo" src="aset/logo-unja.png" alt="Logo Universitas Jambi" width="120" height="120">
+    <p class="eyebrow">Media pembelajaran IPA Kelas VIII berbasis Problem Based Learning</p>
+    <h1 id="h-cover">Jalur Cerna<span class="sr"> · </span><span class="cover-sub">Sistem Pencernaan Manusia</span></h1>
+    <dl class="cover-id">
+      <div><dt>Disusun oleh</dt><dd>Joko Budi Utomo</dd></div>
+      <div><dt>Program studi</dt><dd>Program Studi Pendidikan Biologi</dd></div>
+      <div><dt>Fakultas</dt><dd>Fakultas Keguruan dan Ilmu Pendidikan</dd></div>
+      <div><dt>Universitas</dt><dd>Universitas Jambi</dd></div>
+      <div><dt>Tahun</dt><dd>2026</dd></div>
+    </dl>
+    <div class="akses" role="group" aria-labelledby="h-akses">
+      <h2 id="h-akses" class="akses-h">Akses</h2>
+      <div class="akses-pilih">
+        <button class="btn solid" type="button" id="masuk-murid">Masuk sebagai Murid</button>
+        <button class="btn" type="button" id="masuk-guru" aria-expanded="false" aria-controls="form-guru">Masuk sebagai Guru</button>
+      </div>
+      <form id="form-guru" class="akses-form" hidden>
+        <label class="fl" for="kode-guru">Kode akses guru<input id="kode-guru" type="password" autocomplete="off" required></label>
+        <button class="btn solid" type="submit">Masuk</button>
+        <p class="note" id="kode-msg" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CAPAIAN PEMBELAJARAN ================= -->
+<section id="cp" class="sec" aria-labelledby="h-cp">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Capaian pembelajaran</p>
+      <h2 id="h-cp">Capaian Pembelajaran (CP) IPA Fase D (Kelas VIII)</h2>
+    </div>
+    <div class="duo">
+      <div><h3 class="h4">Elemen Pemahaman IPA</h3><p>Peserta didik mampu melakukan analisis untuk menemukan keterkaitan sistem organ dengan fungsinya serta kelainan atau gangguan yang muncul pada sistem organ tertentu (sistem pencernaan manusia), serta memahami hubungan antara kebutuhan nutrisi/energi dengan pola makan sehat dalam kehidupan sehari-hari.</p></div>
+      <div><h3 class="h4">Elemen Keterampilan Proses</h3><p>Peserta didik mampu mengamati, mempertanyakan dan memprediksi, merencanakan dan melakukan penyelidikan, memproses serta menganalisis data dan informasi, mengevaluasi dan merefleksi, serta mengomunikasikan hasil penyelidikan secara kolaboratif untuk memecahkan masalah kontekstual.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ALUR TUJUAN PEMBELAJARAN ================= -->
+<section id="atp" class="sec" aria-labelledby="h-atp">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Alur tujuan pembelajaran</p>
+      <h2 id="h-atp">Alur Tujuan Pembelajaran (ATP) &amp; Pemetaan Indikator</h2>
+      <p class="lede">Alur disusun secara bertahap dari pemahaman dasar nutrisi hingga pemecahan masalah gangguan pencernaan melalui skenario kasus dan penyelidikan.</p>
+    </div>
+    <div class="tbl-wrap"><table class="ref" style="min-width:880px"><thead><tr><th scope="col">Tahap / Pertemuan</th><th scope="col">Alur Tujuan Pembelajaran (ATP)</th><th scope="col">Materi Pokok Sistem Pencernaan</th><th scope="col">Integrasi Indikator Berpikir Kritis (FRISCO)</th><th scope="col">Integrasi Indikator Kolaborasi &amp; Penyelidikan</th></tr></thead><tbody>
+<tr><th scope="row">Tahap 1</th><td>8.1 Menganalisis jenis-jenis zat makanan (nutrisi), fungsi, serta kebutuhan energi harian berdasarkan kondisi aktivitas tubuh.</td><td>Nutrisi &amp; Kebutuhan Energi (Karbohidrat, Protein, Lemak, Vitamin, Mineral, Air)</td><td>Focus (mengidentifikasi inti masalah defisiensi/kelebihan nutrisi) &amp; Situation (menganalisis konteks pola makan remaja).</td><td>Bekerja dengan Orang Lain &amp; Kontribusi (berbagi peran dalam menelaah studi kasus label gizi/menu harian).</td></tr>
+<tr><th scope="row">Tahap 2</th><td>8.2 Merancang dan melakukan uji kandungan zat makanan secara sistematis serta menginterpretasi data hasil pengujian.</td><td>Uji Zat Makanan (Amilum, Gula, Protein, Lemak)</td><td>Reason (memberikan alasan ilmiah perubahan warna reagen) &amp; Clarity (menjelaskan hasil uji secara lugas dan terukur).</td><td>Teknik Penyelidikan (menggunakan prosedur &amp; alat/simulasi uji bahan makanan dengan tepat) &amp; Manajemen Waktu.</td></tr>
+<tr><th scope="row">Tahap 3</th><td>8.3 Menelaah struktur dan fungsi organ-organ saluran pencernaan serta kelenjar pencernaan dalam proses pencernaan mekanik dan kimiawi.</td><td>Organ &amp; Kelenjar Pencernaan serta Enzim Pencernaan</td><td>Inference (menarik kesimpulan hubungan antara struktur organ/enzim dengan pemecahan makromolekul) &amp; Clarity.</td><td>Kontribusi &amp; Bekerja dengan Orang Lain (menyusun peta jalur pencernaan dan mekanisme kerja enzim bersama kelompok).</td></tr>
+<tr><th scope="row">Tahap 4</th><td>8.4 Mengevaluasi gangguan dan kelainan pada sistem pencernaan serta merumuskan solusi pencegahannya melalui analisis studi kasus.</td><td>Gangguan Sistem Pencernaan (Maag/Gastritis, GERD, Diare, Konstipasi, Obesitas, dll.)</td><td>Focus, Situation, Reason, Inference, &amp; Overview (meninjau ulang ketepatan diagnosis awal dan kelogisan solusi).</td><td>Pemecahan Masalah, Teknik Penyelidikan (mengumpulkan bukti gejala), &amp; Manajemen Waktu (presentasi solusi tepat waktu).</td></tr>
+</tbody></table></div>
+  </div>
+</section>
+
+<!-- ================= TUJUAN PEMBELAJARAN ================= -->
+<section id="tp" class="sec" aria-labelledby="h-tp">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Tujuan pembelajaran</p>
+      <h2 id="h-tp">Tujuan Pembelajaran</h2>
+    </div>
+    <div class="duo">
+      <div><h3 class="h4">TP 8.1: Analisis Nutrisi dan Kebutuhan Energi</h3><ul class="tp-list"><li><b class="mono">8.1.1</b> Melalui analisis kasus pola konsumsi harian, peserta didik mampu mengidentifikasi pokok permasalahan ketidakseimbangan gizi (Focus) sesuai dengan kondisi fisiologis dan aktivitas individu dalam skenario (Situation).</li><li><b class="mono">8.1.2</b> Peserta didik mampu berpartisipasi aktif menyampaikan ide (Kontribusi) dan menghargai pendapat anggota kelompok (Bekerja dengan Orang Lain) saat menghitung kebutuhan kalori dan menyusun rekomendasi menu seimbang.</li></ul></div>
+      <div><h3 class="h4">TP 8.2: Penyelidikan Uji Kandungan Zat Makanan</h3><ul class="tp-list"><li><b class="mono">8.2.1</b> Peserta didik mampu menerapkan langkah-langkah pengujian zat makanan (amilum, glukosa, protein, lemak) secara runtut dan akurat (Teknik Penyelidikan) serta menyelesaikan seluruh tahapan pengamatan sesuai jadwal yang ditetapkan (Manajemen Waktu).</li><li><b class="mono">8.2.2</b> Peserta didik mampu menyajikan data hasil uji makanan secara jelas dan tidak ambigu (Clarity) disertai alasan ilmiah berdasarkan reaksi kimia reagen yang terjadi (Reason).</li></ul></div>
+      <div><h3 class="h4">TP 8.3: Mekanisme Organ dan Enzim Pencernaan</h3><ul class="tp-list"><li><b class="mono">8.3.1</b> Melalui penelusuran alur pencernaan makanan, peserta didik mampu menguraikan peran tiap organ dan enzim secara terperinci (Clarity) serta menyimpulkan dampak apabila salah satu enzim atau organ tidak berfungsi optimal (Inference).</li><li><b class="mono">8.3.2</b> Peserta didik mampu membangun kesepakatan kelompok dalam memetakan proses pencernaan mekanik dan kimiawi dari mulut hingga anus secara kolaboratif (Bekerja dengan Orang Lain dan Kontribusi).</li></ul></div>
+      <div><h3 class="h4">TP 8.4: Pemecahan Masalah Gangguan Sistem Pencernaan</h3><ul class="tp-list"><li><b class="mono">8.4.1</b> Diberikan studi kasus gejala gangguan pencernaan, peserta didik mampu merumuskan fokus masalah (Focus), mengumpulkan data pendukung dari literatur/media belajar (Teknik Penyelidikan), dan menarik kesimpulan dugaan gangguan yang terjadi (Inference) berdasarkan konteks gaya hidup pasien (Situation).</li><li><b class="mono">8.4.2</b> Peserta didik mampu merancang alternatif solusi pencegahan dan penanganan gangguan pencernaan secara logis (Pemecahan Masalah dan Reason), meninjau kembali konsistensi argumen kelompok sebelum dipresentasikan (Overview), serta menuntaskan laporan tepat waktu (Manajemen Waktu).</li></ul></div>
+    </div>
+  </div>
+</section>
+
 <!-- ================= MATERI ================= -->
-<section id="materi" class="hero" aria-labelledby="h-materi">
+<section id="materi" class="sec hero" aria-labelledby="h-materi">
   <div class="wrap">
     <div class="hero-h">
       <p class="eyebrow">Materi · IPA Kelas VIII · Fase D</p>
-      <h1 id="h-materi">Sistem Pencernaan Manusia</h1>
+      <h2 id="h-materi" class="h1">Sistem Pencernaan Manusia</h2>
       <p class="lede">Ikuti sesuap nasi dari mulut sampai anus. Ketuk organ pada gambar atau tekan Putar perjalanan untuk melihat enzim, pH, dan perubahan zat makanan di setiap tahap.</p>
     </div>
 
@@ -634,17 +757,9 @@ footer .wrap{display:grid;gap:6px}
           <div class="row"><dt>Alokasi waktu</dt><dd>5 JP, 2 pertemuan (2 JP + 3 JP)</dd></div>
           <div class="row"><dt>Profil Pelajar Pancasila</dt><dd>Bernalar kritis, gotong royong, mandiri</dd></div>
           <div class="row"><dt>Acuan sintaks</dt><dd>Arends (2012), 5 fase</dd></div>
-          <div class="row wide"><dt>Capaian pembelajaran</dt><dd>Peserta didik memahami sistem organ tubuh manusia (sistem pencernaan), keterkaitan struktur jaringan organ dengan fungsinya, mekanisme pencernaan mekanis dan kimiawi, serta kelainan fisiologis akibat pola konsumsi.</dd></div>
+          <div class="row wide"><dt>Capaian &amp; tujuan</dt><dd>Lihat bagian <a href="#cp">CP</a>, <a href="#atp">ATP</a>, dan <a href="#tp">TP</a>.</dd></div>
         </dl>
       </aside>
-    </div>
-    <div class="sub">
-      <div class="sub-h"><h3>Tujuan pembelajaran</h3></div>
-      <ol class="goals">
-        <li>Merinci alur organ pencernaan mekanis dan kimiawi secara terstruktur.</li>
-        <li>Mengaitkan pengaruh asam lambung (HCl) dan enzim hidrolisis terhadap penguraian zat makanan.</li>
-        <li>Mendiagnosis faktor penyebab gangguan pencernaan melalui pemecahan kasus kontekstual.</li>
-      </ol>
     </div>
   </div>
 </section>
@@ -826,6 +941,89 @@ footer .wrap{display:grid;gap:6px}
         <div><h4>Guru</h4><p>Menjadwalkan presentasi panel antarkelompok dan mengamati argumentasi ilmiah siswa.</p></div>
         <div><h4>Kamu</h4><p>Menyusun poster atau infografis diagnosis, lalu mempresentasikan mekanisme gangguan beserta rancangan solusinya.</p></div>
       </div>
+      <div class="work" id="lkpd-kelompok">
+        <h3>LKPD Kelompok: Sistem Pencernaan Manusia</h3>
+        <p class="note">Berbasis PBL dan keterampilan abad ke-21. Isian tersimpan di perangkat ini.</p>
+        <div class="lkpd lkpd-k">
+          <h4>A. Identitas Kelompok</h4>
+          <div class="f-row">
+            <label class="fl" for="lk4-sek">Sekolah<input id="lk4-sek" data-save type="text"></label>
+            <label class="fl" for="lk4-kls">Kelas<input id="lk4-kls" data-save type="text"></label>
+            <label class="fl" for="lk4-kel">Kelompok<input id="lk4-kel" data-save type="text"></label>
+            <label class="fl" for="lk4-ang">Anggota<textarea id="lk4-ang" data-save rows="3"></textarea></label>
+          </div>
+          <h4>B. Tujuan Pembelajaran</h4>
+          <p>Peserta didik mampu:</p>
+          <ol class="lk-list">
+            <li>Menganalisis struktur dan fungsi organ pencernaan.</li>
+            <li>Menjelaskan proses pencernaan mekanis dan kimiawi.</li>
+            <li>Menganalisis gangguan sistem pencernaan berdasarkan kasus.</li>
+            <li>Menyusun solusi berdasarkan bukti ilmiah.</li>
+            <li>Menunjukkan kemampuan berpikir kritis dan kolaborasi.</li>
+          </ol>
+          <h4>C. Petunjuk Pengerjaan</h4>
+          <ol class="lk-list">
+            <li>Bentuk kelompok beranggotakan 4–5 siswa.</li>
+            <li>Buka website <a href="https://wellkitdev.github.io/jalur-cerna/">https://wellkitdev.github.io/jalur-cerna/</a>.</li>
+            <li>Pelajari materi sistem pencernaan.</li>
+            <li>Diskusikan permasalahan dalam LKPD.</li>
+            <li>Tuliskan jawaban berdasarkan hasil penyelidikan.</li>
+            <li>Buat poster atau infografis dan presentasikan.</li>
+          </ol>
+          <h4>D. Kegiatan Pembelajaran</h4>
+          <h5 class="ht">Kegiatan 1. Orientasi Masalah</h5>
+          <p>Bacalah kasus berikut!</p>
+          <p class="kasus">Dimas, siswa SMP berusia 14 tahun, sering mengalami dada terasa terbakar, kerongkongan terasa asam dan pahit, serta nyeri ulu hati. Ia memiliki kebiasaan begadang, mengonsumsi makanan pedas dan minuman bersoda, melewatkan sarapan, serta langsung berbaring setelah makan. Keluhan tersebut diduga berkaitan dengan refluks asam lambung (GERD).</p>
+          <p class="note">Pertanyaan berpikir kritis</p>
+          <label class="fl" for="lk4-p1"><span>1. Apa masalah utama yang dialami Dimas? <span class="pill">Focus</span></span><textarea id="lk4-p1" data-save></textarea></label>
+          <label class="fl" for="lk4-p2"><span>2. Apa bukti yang menunjukkan adanya gangguan pencernaan pada Dimas? <span class="pill">Reason</span></span><textarea id="lk4-p2" data-save></textarea></label>
+          <label class="fl" for="lk4-p3"><span>3. Gangguan apa yang mungkin dialami Dimas berdasarkan gejalanya? <span class="pill">Inference</span></span><textarea id="lk4-p3" data-save></textarea></label>
+          <label class="fl" for="lk4-p4"><span>4. Bagaimana kebiasaan Dimas berkaitan dengan keluhan yang dialaminya? <span class="pill">Situation</span></span><textarea id="lk4-p4" data-save></textarea></label>
+          <h5 class="ht">Kegiatan 2. Penyelidikan Kelompok</h5>
+          <p>Buka website Jalur Cerna dan pelajari materi berikut.</p>
+          <p><b>A. Organ dan fungsi sistem pencernaan</b></p>
+          <div class="tbl-wrap"><table class="ref" style="min-width:0"><thead><tr><th scope="col">Organ</th><th scope="col">Fungsi</th></tr></thead><tbody>
+<tr><th scope="row">Mulut</th><td><input id="lk4-o1" data-save type="text" aria-label="Fungsi Mulut"></td></tr>
+<tr><th scope="row">Kerongkongan</th><td><input id="lk4-o2" data-save type="text" aria-label="Fungsi Kerongkongan"></td></tr>
+<tr><th scope="row">Lambung</th><td><input id="lk4-o3" data-save type="text" aria-label="Fungsi Lambung"></td></tr>
+<tr><th scope="row">Usus halus</th><td><input id="lk4-o4" data-save type="text" aria-label="Fungsi Usus halus"></td></tr>
+<tr><th scope="row">Usus besar</th><td><input id="lk4-o5" data-save type="text" aria-label="Fungsi Usus besar"></td></tr>
+</tbody></table></div>
+          <p><b>B. Proses pencernaan</b></p>
+          <div class="tbl-wrap"><table class="ref" style="min-width:0"><thead><tr><th scope="col">Zat/enzim</th><th scope="col">Fungsi</th></tr></thead><tbody>
+<tr><th scope="row">Ptialin</th><td><input id="lk4-z1" data-save type="text" aria-label="Fungsi Ptialin"></td></tr>
+<tr><th scope="row">HCl</th><td><input id="lk4-z2" data-save type="text" aria-label="Fungsi HCl"></td></tr>
+<tr><th scope="row">Pepsin</th><td><input id="lk4-z3" data-save type="text" aria-label="Fungsi Pepsin"></td></tr>
+<tr><th scope="row">Empedu</th><td><input id="lk4-z4" data-save type="text" aria-label="Fungsi Empedu"></td></tr>
+<tr><th scope="row">Lipase</th><td><input id="lk4-z5" data-save type="text" aria-label="Fungsi Lipase"></td></tr>
+</tbody></table></div>
+          <p class="note">Pertanyaan berpikir kritis</p>
+          <label class="fl" for="lk4-p5"><span>5. Jelaskan hubungan HCl, pepsin, dan mukus dalam proses pencernaan di lambung! <span class="pill">Clarity</span></span><textarea id="lk4-p5" data-save></textarea></label>
+          <label class="fl" for="lk4-p6"><span>6. Mengapa sfingter esofagus bawah yang tidak menutup sempurna dapat menyebabkan dada terasa terbakar? <span class="pill">Reason</span></span><textarea id="lk4-p6" data-save></textarea></label>
+          <label class="fl" for="lk4-p7"><span>7. Apakah empedu termasuk enzim pencernaan? Jelaskan alasan ilmiahnya! <span class="pill">Clarity</span></span><textarea id="lk4-p7" data-save></textarea></label>
+          <h5 class="ht">Kegiatan 3. Pemecahan Masalah</h5>
+          <p>Diskusikan bersama kelompokmu!</p>
+          <label class="fl" for="lk4-p8"><span>8. Apa solusi terbaik untuk mengurangi kebiasaan yang dapat memperburuk keluhan Dimas? <span class="pill">Problem Solving</span></span><textarea id="lk4-p8" data-save></textarea></label>
+          <label class="fl" for="lk4-p9"><span>9. Susun jadwal makan dan kebiasaan sehat yang dapat diterapkan Dimas! <span class="pill">Creativity</span></span><textarea id="lk4-p9" data-save></textarea></label>
+          <label class="fl" for="lk4-p10"><span>10. Apakah kesimpulan kelompok sudah didukung bukti ilmiah? Jelaskan! <span class="pill">Overview</span></span><textarea id="lk4-p10" data-save></textarea></label>
+          <h5 class="ht">Kegiatan 4. Kerja Sama Kelompok</h5>
+          <p>Lengkapi tabel berikut berdasarkan proses diskusi.</p>
+          <div class="tbl-wrap"><table class="ref" style="min-width:560px"><thead><tr><th scope="col">Indikator kolaborasi</th><th scope="col">Aktivitas kelompok</th><th scope="col">Catatan kelompok</th></tr></thead><tbody>
+<tr><th scope="row">Contribution</th><td>Setiap anggota menyampaikan ide dan informasi.</td><td><textarea id="lk4-k1" data-save rows="2" aria-label="Catatan kelompok: Contribution"></textarea></td></tr>
+<tr><th scope="row">Time Management</th><td>Membagi waktu dan menyelesaikan tugas sesuai jadwal.</td><td><textarea id="lk4-k2" data-save rows="2" aria-label="Catatan kelompok: Time Management"></textarea></td></tr>
+<tr><th scope="row">Problem Solving</th><td>Menentukan solusi terhadap permasalahan Dimas.</td><td><textarea id="lk4-k3" data-save rows="2" aria-label="Catatan kelompok: Problem Solving"></textarea></td></tr>
+<tr><th scope="row">Working with Others</th><td>Mendengarkan dan menghargai pendapat anggota.</td><td><textarea id="lk4-k4" data-save rows="2" aria-label="Catatan kelompok: Working with Others"></textarea></td></tr>
+<tr><th scope="row">Investigation Techniques</th><td>Mencari, membandingkan, dan memeriksa informasi dari sumber belajar.</td><td><textarea id="lk4-k5" data-save rows="2" aria-label="Catatan kelompok: Investigation Techniques"></textarea></td></tr>
+</tbody></table></div>
+          <h5 class="ht">Kegiatan 5. Produk dan Presentasi</h5>
+          <p>Buatlah poster atau infografis dengan judul: <b>"JAGA KESEHATAN SISTEM PENCERNAAN SEJAK DINI"</b></p>
+          <p>Poster harus memuat:</p>
+          <ul class="checks"><li><label for="lk4-pos1"><input type="checkbox" id="lk4-pos1" data-save><span>Gambar jalur pencernaan manusia.</span></label></li><li><label for="lk4-pos2"><input type="checkbox" id="lk4-pos2" data-save><span>Fungsi organ dan enzim pencernaan.</span></label></li><li><label for="lk4-pos3"><input type="checkbox" id="lk4-pos3" data-save><span>Penjelasan gangguan yang dialami Dimas.</span></label></li><li><label for="lk4-pos4"><input type="checkbox" id="lk4-pos4" data-save><span>Penyebab atau faktor yang dapat memperburuk refluks.</span></label></li><li><label for="lk4-pos5"><input type="checkbox" id="lk4-pos5" data-save><span>Solusi pola hidup sehat.</span></label></li></ul>
+          <p>Presentasikan hasil kelompok selama 5–7 menit.</p>
+          <h5 class="ht">Kegiatan 6. Kesimpulan dan Refleksi</h5>
+          <label class="fl" for="lk4-kes"><span>Tuliskan kesimpulan kelompok mengenai hubungan pola hidup dengan kesehatan sistem pencernaan. <span class="pill">Berpikir kritis – Overview</span></span><textarea id="lk4-kes" data-save></textarea></label>
+        </div>
+      </div>
       <div class="two">
         <div class="work">
           <h3>LKPD Aktivitas 2: Bahan poster</h3>
@@ -887,6 +1085,215 @@ footer .wrap{display:grid;gap:6px}
         </div>
       </div>
       <div class="phase-nav"><button class="btn" type="button" data-phase-go="4">← Fase 4</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= KISI-KISI (guru) ================= -->
+<section id="kisi" class="sec" aria-labelledby="h-kisi" data-peran="guru">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Khusus guru</p>
+      <h2 id="h-kisi">Kisi-kisi Berpikir Kritis dan Kemampuan Kolaborasi</h2>
+    </div>
+    <div class="sub-h"><h3>Kisi-kisi berpikir kritis</h3></div>
+    <div class="tbl-wrap"><table class="ref" style="min-width:520px"><thead><tr><th scope="col">No.</th><th scope="col">Indikator</th><th scope="col">Aspek yang diukur</th><th scope="col">Level kognitif</th></tr></thead><tbody>
+<tr><td>1</td><th scope="row">Focus</th><td>Mengidentifikasi inti permasalahan</td><td class="num">C4</td></tr>
+<tr><td>2</td><th scope="row">Reason</th><td>Menganalisis alasan berdasarkan konsep ilmiah</td><td class="num">C4</td></tr>
+<tr><td>3</td><th scope="row">Inference</th><td>Menarik kesimpulan berdasarkan bukti</td><td class="num">C4–C5</td></tr>
+<tr><td>4</td><th scope="row">Situation</th><td>Menganalisis permasalahan berdasarkan kondisi dan konteks</td><td class="num">C4</td></tr>
+<tr><td>5</td><th scope="row">Clarity</th><td>Menjelaskan konsep secara jelas dan tepat</td><td class="num">C5</td></tr>
+<tr><td>6</td><th scope="row">Overview</th><td>Mengevaluasi dan merancang solusi secara menyeluruh</td><td class="num">C5–C6</td></tr>
+</tbody></table></div>
+    <div class="sub">
+      <div class="sub-h"><h3>Kisi-kisi kemampuan kolaborasi</h3></div>
+      <div class="tbl-wrap"><table class="ref" style="min-width:620px"><thead><tr><th scope="col">No.</th><th scope="col">Indikator</th><th scope="col">Aspek yang diamati</th><th scope="col">Nomor pernyataan</th><th scope="col">Level</th></tr></thead><tbody>
+<tr><td rowspan="3">1</td><th scope="rowgroup" rowspan="3">Contribution</th><td>Menganalisis masalah dan memberikan ide kepada kelompok.</td><td class="num">1</td><td class="num">C4</td></tr>
+<tr><td>Menilai dan menyampaikan informasi yang relevan.</td><td class="num">2</td><td class="num">C5</td></tr>
+<tr><td>Mengembangkan ide menjadi karya kelompok.</td><td class="num">3</td><td class="num">C6</td></tr>
+<tr><td rowspan="3">2</td><th scope="rowgroup" rowspan="3">Time Management</th><td>Menentukan prioritas kegiatan penyelidikan.</td><td class="num">4</td><td class="num">C4</td></tr>
+<tr><td>Mengevaluasi efektivitas pembagian waktu.</td><td class="num">5</td><td class="num">C5</td></tr>
+<tr><td>Menyusun jadwal kerja kelompok.</td><td class="num">6</td><td class="num">C6</td></tr>
+<tr><td rowspan="3">3</td><th scope="rowgroup" rowspan="3">Problem Solving</th><td>Menganalisis penyebab gangguan pencernaan Dimas.</td><td class="num">7</td><td class="num">C4</td></tr>
+<tr><td>Mengevaluasi alternatif solusi berdasarkan bukti.</td><td class="num">8</td><td class="num">C5</td></tr>
+<tr><td>Merancang solusi pemecahan masalah.</td><td class="num">9</td><td class="num">C6</td></tr>
+<tr><td rowspan="3">4</td><th scope="rowgroup" rowspan="3">Working with Others</th><td>Membandingkan pendapat anggota secara santun.</td><td class="num">10</td><td class="num">C4</td></tr>
+<tr><td>Mengevaluasi hasil diskusi berdasarkan pendapat anggota.</td><td class="num">11</td><td class="num">C5</td></tr>
+<tr><td>Menghasilkan karya melalui kerja sama.</td><td class="num">12</td><td class="num">C6</td></tr>
+<tr><td rowspan="3">5</td><th scope="rowgroup" rowspan="3">Investigation Techniques</th><td>Mengidentifikasi kebutuhan informasi penyelidikan.</td><td class="num">13</td><td class="num">C4</td></tr>
+<tr><td>Memeriksa dan mengevaluasi sumber informasi.</td><td class="num">14</td><td class="num">C5</td></tr>
+<tr><td>Merancang penyelidikan dan mengintegrasikan hasilnya.</td><td class="num">15</td><td class="num">C6</td></tr>
+<tr class="total"><td></td><th scope="row">Total</th><td colspan="3">15 pernyataan</td></tr>
+</tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ASESMEN ================= -->
+<section id="asesmen" class="sec" aria-labelledby="h-asesmen">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Asesmen</p>
+      <h2 id="h-asesmen">Asesmen Berpikir Kritis dan Kemampuan Kolaborasi</h2>
+    </div>
+    <div class="sub-h"><h3>Berpikir kritis (soal esai)</h3><p class="note">Jawaban tersimpan di perangkat ini saja.</p></div>
+    <div class="soal-list">
+      <div class="soal">
+        <h4 class="ht">Soal 1.</h4>
+        <p>Perhatikan kasus berikut!</p><p class="kasus">Dimas merupakan seorang siswa SMP berusia 14 tahun yang sering mengalami dada terasa terbakar (heartburn), kerongkongan terasa asam dan pahit, serta nyeri pada ulu hati, terutama pada malam hari. Berdasarkan kebiasaannya, Dimas sering begadang bermain gawai sambil mengonsumsi makanan pedas dan minuman bersoda. Selain itu, ia sering melewatkan sarapan karena terlambat bangun.</p>
+        <p><b>Berdasarkan kasus tersebut, analisislah permasalahan utama yang dialami Dimas dengan mengidentifikasi organ pencernaan yang kemungkinan mengalami gangguan. Jelaskan gejala yang paling relevan dengan gangguan tersebut dan hubungkan dengan fungsi organ pencernaan yang terlibat!</b></p>
+        <label class="fl" for="es-s1">Jawaban Soal 1<textarea id="es-s1" data-save></textarea></label>
+      </div>
+      <div class="soal">
+        <h4 class="ht">Soal 2.</h4>
+        <p class="kasus">Lambung menghasilkan asam klorida (HCl) yang memiliki tingkat keasaman sekitar pH 1,5–2,0. HCl berfungsi membantu mengaktifkan pepsinogen menjadi pepsin dan membunuh mikroorganisme yang masuk bersama makanan. Pada kondisi normal, dinding lambung dilindungi oleh lapisan mukus atau lendir.</p>
+        <p><b>Analisislah mengapa kebiasaan melewatkan sarapan dan membiarkan lambung kosong dalam waktu lama dapat memperparah keluhan nyeri ulu hati pada seseorang. Jelaskan hubungan antara HCl, enzim pepsin, lapisan mukus, dan perlindungan dinding lambung berdasarkan proses pencernaan kimiawi!</b></p>
+        <label class="fl" for="es-s2">Jawaban Soal 2<textarea id="es-s2" data-save></textarea></label>
+      </div>
+      <div class="soal">
+        <h4 class="ht">Soal 3.</h4>
+        <p class="kasus">Pada sistem pencernaan manusia, sfingter esofagus bawah berfungsi mengatur masuknya makanan dari kerongkongan menuju lambung sekaligus mencegah isi lambung kembali ke kerongkongan. Apabila sfingter tersebut melemah atau tidak menutup dengan sempurna, cairan lambung yang bersifat asam dapat naik menuju kerongkongan.</p>
+        <p><b>Berdasarkan informasi tersebut dan kasus Dimas, buatlah kesimpulan mengenai hubungan antara melemahnya sfingter esofagus bawah dengan munculnya gejala dada terbakar dan rasa asam pada kerongkongan. Berikan alasan ilmiah yang mendukung kesimpulanmu!</b></p>
+        <label class="fl" for="es-s3">Jawaban Soal 3<textarea id="es-s3" data-save></textarea></label>
+      </div>
+      <div class="soal">
+        <h4 class="ht">Soal 4.</h4>
+        <p class="kasus">Seorang siswa memiliki kebiasaan makan tidak teratur, sering mengonsumsi makanan pedas, minuman bersoda, dan langsung berbaring setelah makan. Kebiasaan tersebut dapat meningkatkan risiko munculnya gangguan pada sistem pencernaan.</p>
+        <p><b>Berdasarkan situasi tersebut, analisislah bagaimana kebiasaan sehari-hari dapat memengaruhi kerja organ kerongkongan dan lambung. Jelaskan pula mengapa kebiasaan berbaring setelah makan dan mengonsumsi minuman bersoda dapat memperburuk kondisi refluks asam lambung!</b></p>
+        <label class="fl" for="es-s4">Jawaban Soal 4<textarea id="es-s4" data-save></textarea></label>
+      </div>
+      <div class="soal">
+        <h4 class="ht">Soal 5.</h4>
+        <p>Perhatikan pernyataan berikut!</p><p class="kasus">"Empedu yang dihasilkan oleh hati merupakan enzim pencernaan yang berfungsi memecah lemak menjadi asam lemak dan gliserol."</p>
+        <p><b>Berdasarkan materi sistem pencernaan manusia, evaluasilah kebenaran pernyataan tersebut. Jelaskan perbedaan fungsi empedu dan enzim lipase dalam proses pencernaan lemak. Uraikan pula bagaimana kedua zat tersebut bekerja sama agar proses pencernaan lemak berlangsung lebih efektif!</b></p>
+        <label class="fl" for="es-s5">Jawaban Soal 5<textarea id="es-s5" data-save></textarea></label>
+      </div>
+      <div class="soal">
+        <h4 class="ht">Soal 6.</h4>
+        <p class="kasus">Dimas ingin memperbaiki kondisi kesehatannya agar keluhan nyeri ulu hati, dada terbakar, dan rasa asam pada kerongkongan tidak terus berulang. Ia memiliki kebiasaan begadang, melewatkan sarapan, sering mengonsumsi makanan pedas, dan minuman bersoda.</p>
+        <p><b>Berdasarkan keseluruhan materi sistem pencernaan manusia, rancanglah sebuah program perbaikan pola hidup sehat bagi Dimas. Program tersebut harus memuat:</b></p><ol class="lk-list" type="a"><li>Rekomendasi jadwal makan yang teratur minimal tiga kali sehari.</li><li>Jenis makanan dan minuman yang sebaiknya dibatasi atau dihindari.</li><li>Kebiasaan sehari-hari yang perlu diperbaiki.</li><li>Penjelasan ilmiah mengenai bagaimana perubahan pola hidup tersebut dapat membantu menjaga fungsi organ pencernaan.</li><li>Buatlah kesimpulan mengenai pentingnya menjaga kesehatan sistem pencernaan manusia.</li></ol>
+        <label class="fl" for="es-s6">Jawaban Soal 6<textarea id="es-s6" data-save></textarea></label>
+      </div>
+    </div>
+    <div class="sub" id="observasi" data-peran="guru">
+      <div class="sub-h"><h3>Kemampuan kolaborasi (observasi)</h3><p class="note">Diisi guru. Skor 1–4 sesuai rubrik kolaborasi; isian tersimpan di perangkat ini.</p></div>
+      <label class="fl obs-nama" for="obs-nama">Nama peserta didik / kelompok<input id="obs-nama" data-save type="text"></label>
+      <div class="tbl-wrap"><table class="ref" style="min-width:560px"><thead><tr><th scope="col">No.</th><th scope="col">Indikator</th><th scope="col">Pernyataan/Aspek yang Dinilai</th><th scope="col">Skor (1–4)</th></tr></thead><tbody>
+<tr class="grp"><th scope="colgroup" colspan="4">A. Contribution (Kontribusi)</th></tr>
+<tr><td class="num">1</td><td>Kontribusi</td><td>Mengidentifikasi dan menyampaikan ide mengenai penyebab gejala heartburn dan nyeri ulu hati Dimas.</td><td><select id="obs-1" data-save data-obs aria-label="Skor pernyataan 1"><option value="">–</option><option>1</option><option>2</option><option>3</option><option>4</option></select></td></tr>
+<tr><td class="num">2</td><td>Kontribusi</td><td>Menyampaikan informasi relevan mengenai fungsi organ, HCl, pepsin, dan mukus.</td><td><select id="obs-2" data-save data-obs aria-label="Skor pernyataan 2"><option value="">–</option><option>1</option><option>2</option><option>3</option><option>4</option></select></td></tr>
+<tr><td class="num">3</td><td>Kontribusi</td><td>Mengembangkan ide dan berkontribusi dalam pembuatan poster atau infografis.</td><td><select id="obs-3" data-save data-obs aria-label="Skor pernyataan 3"><option value="">–</option><option>1</option><option>2</option><option>3</option><option>4</option></select></td></tr>
+<tr class="grp"><th scope="colgroup" colspan="4">B. Time Management (Manajemen Waktu)</th></tr>
+<tr><td class="num">4</td><td>Manajemen Waktu</td><td>Menentukan urutan kegiatan yang diprioritaskan dalam penyelidikan kasus Dimas.</td><td><select id="obs-4" data-save data-obs aria-label="Skor pernyataan 4"><option value="">–</option><option>1</option><option>2</option><option>3</option><option>4</option></select></td></tr>
+<tr><td class="num">5</td><td>Manajemen Waktu</td><td>Mengevaluasi penggunaan waktu dan mengidentifikasi penyebab keterlambatan.</td><td><select id="obs-5" data-save data-obs aria-label="Skor pernyataan 5"><option value="">–</option><option>1</option><option>2</option><option>3</option><option>4</option></select></td></tr>
+<tr><td class="num">6</td><td>Manajemen Waktu</td><td>Menyusun dan melaksanakan pembagian waktu penyelidikan serta pembuatan poster.</td><td><select id="obs-6" data-save data-obs aria-label="Skor pernyataan 6"><option value="">–</option><option>1</option><option>2</option><option>3</option><option>4</option></select></td></tr>
+<tr class="grp"><th scope="colgroup" colspan="4">C. Problem Solving (Pemecahan Masalah)</th></tr>
+<tr><td class="num">7</td><td>Pemecahan Masalah</td><td>Menganalisis hubungan kebiasaan Dimas, sfingter esofagus bawah, HCl, dan gangguan pencernaan.</td><td><select id="obs-7" data-save data-obs aria-label="Skor pernyataan 7"><option value="">–</option><option>1</option><option>2</option><option>3</option><option>4</option></select></td></tr>
+<tr><td class="num">8</td><td>Pemecahan Masalah</td><td>Membandingkan dan mengevaluasi alternatif solusi berdasarkan konsep ilmiah.</td><td><select id="obs-8" data-save data-obs aria-label="Skor pernyataan 8"><option value="">–</option><option>1</option><option>2</option><option>3</option><option>4</option></select></td></tr>
+<tr><td class="num">9</td><td>Pemecahan Masalah</td><td>Merancang solusi perbaikan pola makan dan kebiasaan hidup sehat Dimas.</td><td><select id="obs-9" data-save data-obs aria-label="Skor pernyataan 9"><option value="">–</option><option>1</option><option>2</option><option>3</option><option>4</option></select></td></tr>
+<tr class="grp"><th scope="colgroup" colspan="4">D. Working with Others (Bekerja dengan Orang Lain)</th></tr>
+<tr><td class="num">10</td><td>Bekerja dengan Orang Lain</td><td>Mendengarkan dan membandingkan pendapat anggota tanpa merendahkan orang lain.</td><td><select id="obs-10" data-save data-obs aria-label="Skor pernyataan 10"><option value="">–</option><option>1</option><option>2</option><option>3</option><option>4</option></select></td></tr>
+<tr><td class="num">11</td><td>Bekerja dengan Orang Lain</td><td>Mempertimbangkan pendapat anggota sebelum menyepakati hasil diskusi berdasarkan bukti.</td><td><select id="obs-11" data-save data-obs aria-label="Skor pernyataan 11"><option value="">–</option><option>1</option><option>2</option><option>3</option><option>4</option></select></td></tr>
+<tr><td class="num">12</td><td>Bekerja dengan Orang Lain</td><td>Bekerja sama, berbagi tanggung jawab, dan terlibat dalam presentasi hasil kelompok.</td><td><select id="obs-12" data-save data-obs aria-label="Skor pernyataan 12"><option value="">–</option><option>1</option><option>2</option><option>3</option><option>4</option></select></td></tr>
+<tr class="grp"><th scope="colgroup" colspan="4">E. Investigation Techniques (Teknik Penyelidikan)</th></tr>
+<tr><td class="num">13</td><td>Teknik Penyelidikan</td><td>Mengidentifikasi informasi yang diperlukan untuk menyelidiki organ, HCl, pepsin, dan GERD.</td><td><select id="obs-13" data-save data-obs aria-label="Skor pernyataan 13"><option value="">–</option><option>1</option><option>2</option><option>3</option><option>4</option></select></td></tr>
+<tr><td class="num">14</td><td>Teknik Penyelidikan</td><td>Memeriksa dan membandingkan informasi dari berbagai sumber.</td><td><select id="obs-14" data-save data-obs aria-label="Skor pernyataan 14"><option value="">–</option><option>1</option><option>2</option><option>3</option><option>4</option></select></td></tr>
+<tr><td class="num">15</td><td>Teknik Penyelidikan</td><td>Merancang penyelidikan, menggabungkan hasil ketiga divisi, dan menyusun kesimpulan.</td><td><select id="obs-15" data-save data-obs aria-label="Skor pernyataan 15"><option value="">–</option><option>1</option><option>2</option><option>3</option><option>4</option></select></td></tr>
+</tbody><tfoot><tr><th scope="row" colspan="3">Jumlah Skor</th><td class="num"><output id="obs-total" aria-live="polite">0</output> / 60</td></tr></tfoot></table></div>
+      <p><button class="btn" type="button" id="obs-reset">Kosongkan lembar</button></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RUBRIK (guru) ================= -->
+<section id="rubrik" class="sec" aria-labelledby="h-rubrik" data-peran="guru">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Khusus guru</p>
+      <h2 id="h-rubrik">Rubrik Penilaian Berpikir Kritis dan Kemampuan Kolaborasi</h2>
+    </div>
+    <div class="rubrik">
+      <div class="sub-h"><h3>Rubrik berpikir kritis</h3></div>
+      <h4 class="ht">Pedoman</h4>
+      <div class="tbl-wrap"><table class="ref" style="min-width:0"><thead><tr><th scope="col">Skor</th><th scope="col">Kriteria Umum</th></tr></thead><tbody>
+<tr><td class="num">4</td><td>Jawaban sangat lengkap, tepat secara ilmiah, logis, dan mampu menjelaskan hubungan antarkonsep disertai alasan yang relevan.</td></tr>
+<tr><td class="num">3</td><td>Jawaban benar dan cukup lengkap, tetapi terdapat sedikit kekurangan dalam penjelasan atau hubungan antarkonsep.</td></tr>
+<tr><td class="num">2</td><td>Jawaban sebagian benar, tetapi penjelasan masih terbatas dan beberapa konsep belum dihubungkan dengan tepat.</td></tr>
+<tr><td class="num">1</td><td>Jawaban kurang tepat, sangat sederhana, dan hanya memuat sedikit konsep yang relevan.</td></tr>
+<tr><td class="num">0</td><td>Tidak menjawab atau jawaban tidak sesuai dengan pertanyaan.</td></tr>
+</tbody></table></div>
+      <h4 class="ht">Soal 1 – Analisis Gangguan Organ Pencernaan (C4)</h4>
+      <p><b>Indikator:</b> Kemampuan menganalisis permasalahan, mengidentifikasi organ pencernaan yang mengalami gangguan, dan menghubungkan gejala dengan fungsi organ.</p>
+      <div class="tbl-wrap"><table class="ref" style="min-width:0"><thead><tr><th scope="col">Skor</th><th scope="col">Kriteria penilaian</th></tr></thead><tbody>
+<tr><td class="num">4</td><td>Mengidentifikasi kemungkinan gangguan refluks gastroesofageal (GERD) atau refluks asam secara tepat; menyebutkan kerongkongan, lambung, dan sfingter esofagus bawah sebagai bagian yang terlibat; serta menghubungkan gejala dada terbakar, rasa asam/pahit, dan nyeri ulu hati dengan fungsi organ secara ilmiah dan lengkap.</td></tr>
+<tr><td class="num">3</td><td>Mengidentifikasi kemungkinan refluks asam dengan benar dan menyebutkan organ yang terlibat, tetapi penjelasan hubungan antara gejala dan fungsi organ belum lengkap.</td></tr>
+<tr><td class="num">2</td><td>Menyebutkan gangguan pada lambung atau kerongkongan, tetapi belum mampu menjelaskan hubungan antara gejala dan fungsi organ secara tepat.</td></tr>
+<tr><td class="num">1</td><td>Hanya menyebutkan salah satu gejala atau organ tanpa memberikan penjelasan ilmiah yang sesuai.</td></tr>
+<tr><td class="num">0</td><td>Tidak menjawab atau jawaban tidak sesuai.</td></tr>
+</tbody></table></div>
+      <h4 class="ht">Soal 2 – Analisis HCl, Pepsin, dan Lapisan Mukus (C4)</h4>
+      <p><b>Indikator:</b> Kemampuan menganalisis hubungan antara HCl, enzim pepsin, lapisan mukus, dan perlindungan dinding lambung dalam proses pencernaan kimiawi.</p>
+      <div class="tbl-wrap"><table class="ref" style="min-width:0"><thead><tr><th scope="col">Skor</th><th scope="col">Kriteria penilaian</th></tr></thead><tbody>
+<tr><td class="num">4</td><td>Menjelaskan fungsi HCl dalam menciptakan suasana asam dan mengaktifkan pepsinogen menjadi pepsin; menjelaskan fungsi pepsin dalam memecah protein; menjelaskan peran mukus dalam melindungi dinding lambung; serta menganalisis bahwa lambung kosong dalam waktu lama dapat berkaitan dengan keluhan pada sebagian orang, tetapi bukan berarti HCl secara otomatis merusak lambung karena tidak ada makanan.</td></tr>
+<tr><td class="num">3</td><td>Menjelaskan fungsi HCl, pepsin, dan mukus dengan benar, tetapi analisis hubungan antara lambung kosong dan keluhan nyeri ulu hati belum mendalam.</td></tr>
+<tr><td class="num">2</td><td>Menjelaskan sebagian fungsi HCl, pepsin, atau mukus, tetapi belum mampu menghubungkan ketiganya dalam proses pencernaan dan perlindungan lambung.</td></tr>
+<tr><td class="num">1</td><td>Hanya menyebutkan bahwa HCl bersifat asam atau mukus melindungi lambung tanpa penjelasan yang memadai.</td></tr>
+<tr><td class="num">0</td><td>Tidak menjawab atau jawaban tidak sesuai.</td></tr>
+</tbody></table></div>
+      <h4 class="ht">Soal 3 – Analisis Hubungan Sfingter Esofagus Bawah dengan Refluks Asam (C4)</h4>
+      <p><b>Indikator:</b> Kemampuan menganalisis hubungan antara struktur dan fungsi sfingter esofagus bawah dengan munculnya gejala refluks asam.</p>
+      <div class="tbl-wrap"><table class="ref" style="min-width:0"><thead><tr><th scope="col">Skor</th><th scope="col">Kriteria penilaian</th></tr></thead><tbody>
+<tr><td class="num">4</td><td>Menjelaskan fungsi sfingter esofagus bawah sebagai penghalang aliran balik isi lambung; menganalisis bahwa kelemahan atau penutupan yang tidak sempurna memungkinkan isi lambung naik ke kerongkongan; serta menghubungkan paparan cairan lambung yang asam dengan iritasi kerongkongan, dada terbakar, dan rasa asam/pahit.</td></tr>
+<tr><td class="num">3</td><td>Menjelaskan fungsi sfingter dan hubungan kelemahannya dengan refluks asam serta gejala yang muncul, tetapi belum menguraikan prosesnya secara lengkap.</td></tr>
+<tr><td class="num">2</td><td>Menyatakan bahwa sfingter yang lemah menyebabkan asam lambung naik, tetapi belum menjelaskan hubungan dengan fungsi kerongkongan dan gejala secara jelas.</td></tr>
+<tr><td class="num">1</td><td>Hanya menyebutkan bahwa asam lambung naik ke kerongkongan tanpa alasan ilmiah yang memadai.</td></tr>
+<tr><td class="num">0</td><td>Tidak menjawab atau jawaban tidak sesuai.</td></tr>
+</tbody></table></div>
+      <h4 class="ht">Soal 4 – Analisis Pengaruh Kebiasaan Sehari-hari terhadap Sistem Pencernaan (C4)</h4>
+      <p><b>Indikator:</b> Kemampuan menganalisis pengaruh pola makan dan kebiasaan sehari-hari terhadap fungsi lambung, kerongkongan, dan risiko refluks asam.</p>
+      <div class="tbl-wrap"><table class="ref" style="min-width:0"><thead><tr><th scope="col">Skor</th><th scope="col">Kriteria penilaian</th></tr></thead><tbody>
+<tr><td class="num">4</td><td>Menganalisis pengaruh pola makan tidak teratur, makanan pedas, minuman bersoda, dan kebiasaan berbaring setelah makan terhadap keluhan pencernaan; menjelaskan bahwa posisi berbaring setelah makan mempermudah terjadinya refluks karena pengaruh gravitasi berkurang; serta menjelaskan bahwa minuman bersoda dapat meningkatkan gas dan sendawa yang dapat memicu atau memperburuk refluks pada sebagian orang.</td></tr>
+<tr><td class="num">3</td><td>Menjelaskan sebagian besar pengaruh kebiasaan sehari-hari terhadap lambung dan kerongkongan, tetapi belum menguraikan mekanisme berbaring setelah makan atau minuman bersoda secara lengkap.</td></tr>
+<tr><td class="num">2</td><td>Menyebutkan kebiasaan yang dapat memperburuk gangguan pencernaan, tetapi penjelasan hubungan sebab-akibat masih terbatas.</td></tr>
+<tr><td class="num">1</td><td>Hanya menyebutkan makanan atau kebiasaan yang perlu dihindari tanpa memberikan alasan ilmiah.</td></tr>
+<tr><td class="num">0</td><td>Tidak menjawab atau jawaban tidak sesuai.</td></tr>
+</tbody></table></div>
+      <h4 class="ht">Soal 5 – Evaluasi Fungsi Empedu dan Enzim Lipase (C5)</h4>
+      <p><b>Indikator:</b> Kemampuan mengevaluasi kebenaran suatu pernyataan dan membedakan fungsi empedu dengan enzim lipase dalam pencernaan lemak.</p>
+      <div class="tbl-wrap"><table class="ref" style="min-width:0"><thead><tr><th scope="col">Skor</th><th scope="col">Kriteria penilaian</th></tr></thead><tbody>
+<tr><td class="num">4</td><td>Menyatakan bahwa pernyataan tersebut salah karena empedu bukan enzim pencernaan; menjelaskan bahwa empedu diproduksi oleh hati dan berfungsi mengemulsikan lemak menjadi butiran kecil; menjelaskan bahwa lipase merupakan enzim yang menghidrolisis trigliserida menjadi asam lemak dan monogliserida (serta dapat menghasilkan gliserol melalui proses lanjutan); dan menguraikan kerja sama keduanya dalam meningkatkan efektivitas pencernaan lemak.</td></tr>
+<tr><td class="num">3</td><td>Menyatakan pernyataan salah dan menjelaskan perbedaan fungsi empedu dan lipase dengan benar, tetapi penjelasan kerja sama keduanya belum lengkap.</td></tr>
+<tr><td class="num">2</td><td>Mengetahui bahwa empedu bukan enzim dan lipase berfungsi mencerna lemak, tetapi belum mampu menjelaskan proses emulsifikasi dan hidrolisis secara tepat.</td></tr>
+<tr><td class="num">1</td><td>Hanya menyatakan bahwa empedu bukan enzim atau menyebutkan fungsi lipase tanpa penjelasan yang benar.</td></tr>
+<tr><td class="num">0</td><td>Tidak menjawab atau jawaban tidak sesuai.</td></tr>
+</tbody></table></div>
+      <h4 class="ht">Soal 6 – Merancang Program Perbaikan Pola Hidup Sehat (C6)</h4>
+      <p><b>Indikator:</b> Kemampuan merancang solusi berupa program perbaikan pola hidup sehat berdasarkan konsep sistem pencernaan manusia.</p>
+      <div class="tbl-wrap"><table class="ref" style="min-width:0"><thead><tr><th scope="col">Skor</th><th scope="col">Kriteria penilaian</th></tr></thead><tbody>
+<tr><td class="num">4</td><td>Menyusun program perbaikan pola hidup yang sistematis dan realistis; mencantumkan jadwal makan minimal tiga kali sehari; menyebutkan makanan dan minuman yang perlu dibatasi; memberikan rekomendasi perubahan kebiasaan seperti mengurangi begadang, tidak langsung berbaring setelah makan, dan mengatur waktu makan; menjelaskan alasan ilmiah setiap perubahan; serta membuat kesimpulan yang tepat tentang pentingnya menjaga kesehatan sistem pencernaan.</td></tr>
+<tr><td class="num">3</td><td>Menyusun program yang mencakup sebagian besar komponen yang diminta, disertai alasan ilmiah, tetapi terdapat satu atau dua bagian yang belum lengkap.</td></tr>
+<tr><td class="num">2</td><td>Menyusun program sederhana yang memuat jadwal makan dan beberapa kebiasaan sehat, tetapi belum menjelaskan alasan ilmiah atau belum mencakup seluruh komponen.</td></tr>
+<tr><td class="num">1</td><td>Hanya memberikan beberapa saran umum tanpa jadwal, penjelasan ilmiah, atau kesimpulan yang memadai.</td></tr>
+<tr><td class="num">0</td><td>Tidak menjawab atau jawaban tidak sesuai.</td></tr>
+</tbody></table></div>
+    </div>
+    <div class="sub rubrik">
+      <div class="sub-h"><h3>Rubrik kemampuan kolaborasi</h3></div>
+      <h4 class="ht">Pedoman</h4>
+      <div class="tbl-wrap"><table class="ref" style="min-width:0"><thead><tr><th scope="col">Skor</th><th scope="col">Kategori</th><th scope="col">Deskripsi</th></tr></thead><tbody>
+<tr><td class="num">4</td><th scope="row">Sangat Baik</th><td>Perilaku yang diamati dilakukan secara mandiri, aktif, konsisten, dan sesuai dengan indikator tanpa perlu arahan guru.</td></tr>
+<tr><td class="num">3</td><th scope="row">Baik</th><td>Perilaku yang diamati dilakukan dengan baik, tetapi belum konsisten atau sesekali masih memerlukan arahan.</td></tr>
+<tr><td class="num">2</td><th scope="row">Cukup</th><td>Perilaku yang diamati mulai terlihat, tetapi masih terbatas dan memerlukan bimbingan.</td></tr>
+<tr><td class="num">1</td><th scope="row">Kurang</th><td>Perilaku yang diamati belum terlihat atau peserta didik tidak menunjukkan keterlibatan yang diharapkan.</td></tr>
+</tbody></table></div>
+      <h4 class="ht">Rubrik</h4>
+      <div class="tbl-wrap"><table class="ref" style="min-width:760px"><thead><tr><th scope="col">Indikator</th><th scope="col">Skor 4</th><th scope="col">Skor 3</th><th scope="col">Skor 2</th><th scope="col">Skor 1</th></tr></thead><tbody>
+<tr><th scope="row">Contribution</th><td>Aktif menyampaikan ide, informasi ilmiah yang tepat, dan memberikan kontribusi nyata.</td><td>Menyampaikan ide dan informasi yang relevan, tetapi belum konsisten.</td><td>Sesekali memberikan pendapat dengan arahan anggota lain.</td><td>Pasif dan tidak memberikan kontribusi.</td></tr>
+<tr><th scope="row">Time Management</th><td>Menentukan prioritas, mengatur jadwal, dan menyelesaikan tugas tepat waktu secara mandiri.</td><td>Mengatur waktu dengan baik, tetapi masih terdapat sedikit keterlambatan.</td><td>Kesulitan mengatur waktu dan memerlukan arahan.</td><td>Tidak mampu mengatur waktu dan tidak menyelesaikan tugas.</td></tr>
+<tr><th scope="row">Problem Solving</th><td>Menganalisis penyebab, mengevaluasi alternatif, dan menghasilkan solusi ilmiah yang tepat.</td><td>Mampu menganalisis dan memberikan solusi, tetapi belum mendalam.</td><td>Mampu mengidentifikasi masalah, tetapi solusi kurang tepat.</td><td>Tidak mampu menganalisis masalah dan memberikan solusi.</td></tr>
+<tr><th scope="row">Working with Others</th><td>Aktif bekerja sama, menghargai pendapat, berbagi tanggung jawab, dan mengambil keputusan bersama.</td><td>Bekerja sama dengan baik, tetapi belum konsisten dalam komunikasi atau pembagian tugas.</td><td>Kurang aktif bekerja sama dan masih kesulitan menghargai perbedaan pendapat.</td><td>Tidak menunjukkan kerja sama dan mengabaikan pendapat anggota lain.</td></tr>
+<tr><th scope="row">Investigation Techniques</th><td>Melakukan penyelidikan secara sistematis, mengevaluasi sumber, menganalisis bukti, dan menyusun kesimpulan.</td><td>Melakukan penyelidikan dengan baik, tetapi analisis atau evaluasi sumber belum mendalam.</td><td>Penyelidikan kurang sistematis dan kesimpulan kurang didukung bukti.</td><td>Tidak menunjukkan kegiatan penyelidikan yang relevan.</td></tr>
+</tbody></table></div>
     </div>
   </div>
 </section>
@@ -1204,6 +1611,36 @@ $$('[data-save]').forEach(el => {
   el.addEventListener(el.type === 'checkbox' || el.tagName === 'SELECT' ? 'change' : 'input', () => store.set(el.id, el.type === 'checkbox' ? (el.checked ? '1' : '0') : el.value));
 });
 
+/* ---------- akses guru/murid ---------- */
+// Hanya penyaring tampilan di situs statis, bukan pengaman: isi bagian guru tetap ada di sumber halaman.
+const KODE_HASH = 'db7802085374135697cbedda00e3249f457a2230df5bc76985528b2ff551a5db';
+const root = document.documentElement, formGuru = $('#form-guru'), kodeMsg = $('#kode-msg');
+function setPeran(p){
+  store.set('peran', p);
+  if (p) root.dataset.akses = p; else delete root.dataset.akses;
+  $('#akses-lbl').textContent = p === 'guru' ? 'Guru' : p === 'murid' ? 'Murid' : '';
+}
+setPeran(root.dataset.akses || '');
+const masuk = p => { setPeran(p); $('#cp').scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth' }); };
+$('#masuk-murid').addEventListener('click', () => masuk('murid'));
+$('#masuk-guru').addEventListener('click', e => { formGuru.hidden = false; e.currentTarget.setAttribute('aria-expanded', 'true'); $('#kode-guru').focus(); });
+formGuru.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!window.crypto || !crypto.subtle) { kodeMsg.textContent = 'Browser ini tidak dapat memeriksa kode. Buka situs lewat https.'; return; }
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode($('#kode-guru').value.trim()));
+  const hex = [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+  if (hex !== KODE_HASH) { kodeMsg.textContent = 'Kode akses salah.'; return; }
+  formGuru.reset(); formGuru.hidden = true; kodeMsg.textContent = ''; $('#masuk-guru').setAttribute('aria-expanded', 'false');
+  masuk('guru');
+});
+$('#akses-keluar').addEventListener('click', () => { setPeran(''); scrollTo(0, 0); $('#masuk-murid').focus(); });
+
+/* observasi kolaborasi: jumlah skor */
+const obs = $$('[data-obs]');
+const obsSum = () => { $('#obs-total').textContent = obs.reduce((t, el) => t + (+el.value || 0), 0); };
+obs.forEach(el => el.addEventListener('change', obsSum)); obsSum();
+$('#obs-reset').addEventListener('click', () => { [...obs, $('#obs-nama')].forEach(el => { el.value = ''; store.set(el.id, ''); }); obsSum(); });
+
 /* ---------- quiz ---------- */
 const QZ = [
   { organ:'mulut', q:'Nasi yang dikunyah lama di mulut lama-lama terasa manis. Apa penyebabnya?',
@@ -1323,7 +1760,7 @@ const links = $$('.nav a');
 const io = new IntersectionObserver(entries => {
   entries.forEach(en => { if (en.isIntersecting) links.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + en.target.id ? 'true' : 'false')); });
 }, { rootMargin: '-45% 0px -50% 0px' });
-['materi','model','sintaks','kuis'].forEach(id => io.observe(document.getElementById(id)));
+links.forEach(a => io.observe($(a.hash)));
 })();
 </script>
 </body>
