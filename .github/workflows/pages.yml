@@ -22,12 +22,14 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html favicon.svg .nojekyll _site/
+          cp -r aset _site/
 
       - name: Cek file situs
         run: |
           test -s _site/index.html
           grep -q '<title>' _site/index.html
           grep -q '</html>' _site/index.html
+          test -s _site/aset/logo-unja.png
 
       - name: Terbitkan ke branch gh-pages
         env:
