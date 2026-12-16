@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#EEF2EF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F1519" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<script>try{var p=localStorage.getItem('jalurcerna:peran');if(p==='guru'||p==='murid')document.documentElement.dataset.akses=p}catch(e){}</script>
+<script>try{var p=localStorage.getItem('jalurcerna:peran');if(p==='guru'||(p==='murid'&&localStorage.getItem('jalurcerna:murid')))document.documentElement.dataset.akses=p}catch(e){}</script>
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}img{max-width:100%}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -446,11 +446,51 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 .akses-pilih{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .akses-form{display:grid;gap:10px;width:100%;text-align:left}
 .akses-btn{min-height:36px;padding:6px 10px;font-size:.78rem;flex:none;gap:6px}
-.akses-lbl{font-family:var(--font-mono);font-size:.66rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
+.akses-lbl{max-width:14rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--font-mono);font-size:.66rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
 /* penyaring tampilan per peran (bukan pengaman) */
 html:not([data-akses]) main>section:not(#cover),html:not([data-akses]) footer,html:not([data-akses]) .top .nav,html:not([data-akses]) #akses-keluar{display:none}
 html:not([data-akses="guru"]) [data-peran="guru"]{display:none!important}
-@media (max-width:520px){.akses-btn .akses-lbl{display:none}}
+html:not([data-akses="murid"]) [data-peran="murid"]{display:none!important}
+@media (max-width:520px){html:not([data-akses="murid"]) .akses-btn .akses-lbl,.unduh-top .lg{display:none}
+  /* murid di layar sempit: baris 2 header untuk nama, unduh, dan ganti akses agar nav tetap terlihat */
+  html[data-akses="murid"] .top .wrap{flex-wrap:wrap;row-gap:0;padding-bottom:8px}
+  html[data-akses="murid"] .top .nav{flex:1 1 calc(100% - 44px)}
+  html[data-akses="murid"] #akses-keluar{flex:1 1 0;min-width:0;justify-content:flex-end;white-space:nowrap}html[data-akses="murid"] .akses-lbl{max-width:none;min-width:0}
+  html[data-akses="murid"] .sec,html[data-akses="murid"] .hero{scroll-margin-top:92px}}
+.unduh-akhir{display:grid;gap:8px;justify-items:start;margin-top:28px;border-top:1px solid var(--rule);padding-top:20px}
+
+/* lembar jawaban murid: layar = pratinjau, cetak = hanya lembar ini */
+html[data-lembar] body{overflow:hidden}
+#lembar{position:fixed;inset:0;z-index:50;overflow:auto;background:#fff;color:#111;font-size:11pt;line-height:1.45}
+.lb-bar{position:sticky;top:0;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 16px;background:var(--paper);color:var(--ink);border-bottom:1px solid var(--rule)}
+.lb-bar .note{flex:1 1 220px}
+.lb-doc{max-width:190mm;margin:0 auto;padding:20px 16px 40px}
+.lb-kop{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;border-bottom:2px solid #111;padding-bottom:10px}
+.lb-kop img{width:64px;height:auto}
+.lb-kop h1{font-size:15pt;font-stretch:110%;line-height:1.2}
+.lb-id{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 16px;margin:10px 0 0}
+.lb-id div{display:flex;gap:6px}.lb-id dt{min-width:5.5em;color:#444}.lb-id dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+#lembar h2{font-size:13pt;font-stretch:100%;margin:20px 0 6px;padding-bottom:3px;border-bottom:1px solid #999;break-after:avoid}
+#lembar h3{font-size:11pt;font-family:var(--font-body);margin:12px 0 4px;break-after:avoid}
+.lb-q{margin:8px 0;break-inside:avoid}
+.lb-q p,.lb-q ol{margin:0 0 4px}.lb-q .kasus{background:none;border-left:2px solid #999;padding:2px 8px;font-size:10pt}
+.lb-a{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid #bbb;border-radius:2px;padding:4px 8px;min-height:1.6em}
+.lb-kosong{color:#777;font-style:italic}
+#lembar table{width:100%;border-collapse:collapse;margin:4px 0 8px}
+#lembar th,#lembar td{border:1px solid #bbb;padding:4px 8px;text-align:left;vertical-align:top;white-space:pre-wrap;overflow-wrap:anywhere}
+#lembar thead th{background:#eee}
+#lembar td.lb-h{white-space:nowrap}
+p.lb-q{margin:4px 0}
+#lembar tr{break-inside:avoid}
+@media (max-width:560px){.lb-id{grid-template-columns:minmax(0,1fr)}}
+@media print{
+  @page{size:A4;margin:15mm 14mm}
+  html[data-lembar] body{overflow:visible;background:#fff}
+  html[data-lembar] body>:not(#lembar){display:none!important}
+  #lembar{position:static;overflow:visible}
+  .lb-bar{display:none}
+  .lb-doc{max-width:none;padding:0}
+}
 
 /* CP, TP, LKPD kelompok, asesmen, rubrik */
 .h1{font-size:clamp(2.05rem,5.6vw,3.9rem)}
@@ -499,6 +539,7 @@ footer .wrap{display:grid;gap:6px}
       <a href="#rubrik" data-peran="guru">Rubrik</a>
       <a href="#kuis">Kuis</a>
     </nav>
+    <button class="btn akses-btn unduh-top" type="button" data-unduh data-peran="murid">Unduh <span class="lg">lembar jawaban </span>(PDF)</button>
     <button class="btn akses-btn" type="button" id="akses-keluar"><span class="akses-lbl" id="akses-lbl"></span>Ganti akses</button>
   </div>
 </header>
@@ -519,9 +560,19 @@ footer .wrap{display:grid;gap:6px}
     <div class="akses" role="group" aria-labelledby="h-akses">
       <h2 id="h-akses" class="akses-h">Akses</h2>
       <div class="akses-pilih">
-        <button class="btn solid" type="button" id="masuk-murid">Masuk sebagai Murid</button>
+        <button class="btn solid" type="button" id="masuk-murid" aria-expanded="false" aria-controls="form-murid">Masuk sebagai Murid</button>
         <button class="btn" type="button" id="masuk-guru" aria-expanded="false" aria-controls="form-guru">Masuk sebagai Guru</button>
       </div>
+      <form id="form-murid" class="akses-form" novalidate hidden>
+        <label class="fl" for="m-nama">Nama lengkap<input id="m-nama" type="text" autocomplete="name" required></label>
+        <div class="f-row">
+          <label class="fl" for="m-kelas">Kelas<input id="m-kelas" type="text" placeholder="VIII-A" autocomplete="off" required></label>
+          <label class="fl" for="m-absen">Nomor absen<input id="m-absen" type="number" inputmode="numeric" min="1" max="99" required></label>
+        </div>
+        <label class="fl" for="m-kelompok">Kelompok <span class="q">(opsional)</span><input id="m-kelompok" type="text" autocomplete="off"></label>
+        <button class="btn solid" type="submit">Masuk</button>
+        <p class="note" id="murid-msg" aria-live="polite"></p>
+      </form>
       <form id="form-guru" class="akses-form" hidden>
         <label class="fl" for="kode-guru">Kode akses guru<input id="kode-guru" type="password" autocomplete="off" required></label>
         <button class="btn solid" type="submit">Masuk</button>
@@ -1306,6 +1357,10 @@ footer .wrap{display:grid;gap:6px}
       <p class="lede">12 soal pilihan ganda dan menyusun urutan. Setiap jawaban langsung dibahas, lengkap dengan tautan ke materinya.</p>
     </div>
     <div class="quiz" id="quiz"></div>
+    <div class="unduh-akhir" data-peran="murid">
+      <button class="btn solid" type="button" data-unduh>Unduh lembar jawaban (PDF)</button>
+      <p class="note">Berisi LKPD, soal esai, hasil kuis, dan refleksi diri. Pilih "Simpan sebagai PDF", lalu kirim berkasnya ke guru.</p>
+    </div>
   </div>
 </section>
 </main>
@@ -1316,6 +1371,15 @@ footer .wrap{display:grid;gap:6px}
     <p>Sintaks PBL mengacu pada Arends (2012). Isian dan centang di halaman ini tersimpan di perangkat masing-masing.</p>
   </div>
 </footer>
+
+<div id="lembar" hidden>
+  <div class="lb-bar">
+    <button class="btn solid" type="button" id="lb-cetak">Simpan sebagai PDF</button>
+    <button class="btn" type="button" id="lb-tutup">Tutup</button>
+    <p class="note">Pilih <b>Simpan sebagai PDF</b> pada jendela cetak, lalu kirim berkasnya ke guru.</p>
+  </div>
+  <div class="lb-doc" id="lb-doc"></div>
+</div>
 
 <script>
 (() => {
@@ -1603,12 +1667,43 @@ $$('[data-cmp]').forEach(b => b.addEventListener('click', () => {
   $('#cmp-cap').textContent = CAP[s];
 }));
 
-/* saved inputs */
-$$('[data-save]').forEach(el => {
-  const v = store.get(el.id);
-  if (v !== null) { if (el.type === 'checkbox') el.checked = v === '1'; else el.value = v; }
-  el.addEventListener(el.type === 'checkbox' || el.tagName === 'SELECT' ? 'change' : 'input', () => store.set(el.id, el.type === 'checkbox' ? (el.checked ? '1' : '0') : el.value));
-});
+/* saved inputs: isian murid disimpan per murid (objek M), selain itu (guru) di store lama */
+const saveEls = $$('[data-save]');
+const muridEls = saveEls.filter(el => !el.closest('[data-peran="guru"]'));
+let M = null, mKey = '';
+const slug = s => s.toLowerCase().trim().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
+const kunciMurid = m => `jc:v1:${slug(m.kelas)}:${String(m.absen).padStart(2, '0')}:${slug(m.nama)}`;
+const waktuWIB = () => new Date(Date.now() + 7 * 36e5).toISOString().slice(0, 19) + '+07:00';
+const isMurid = el => M && muridEls.includes(el);
+function simpanM(){ M.diperbarui = waktuWIB(); try { localStorage.setItem(mKey, JSON.stringify(M)); } catch (e) {} }
+function muatIsian(){
+  saveEls.forEach(el => {
+    let v = isMurid(el) ? M.isian[el.id] : store.get(el.id);
+    if (!isMurid(el) && v !== null) v = el.type === 'checkbox' ? v === '1' : v;
+    if (el.type === 'checkbox') el.checked = !!v; else el.value = v == null ? '' : v;
+  });
+}
+saveEls.forEach(el => el.addEventListener(el.type === 'checkbox' || el.tagName === 'SELECT' ? 'change' : 'input', () => {
+  const v = el.type === 'checkbox' ? el.checked : el.value;
+  if (isMurid(el)) { M.isian[el.id] = v; simpanM(); } else store.set(el.id, el.type === 'checkbox' ? (v ? '1' : '0') : v);
+}));
+function masukMurid(siswa){
+  mKey = kunciMurid(siswa);
+  try { M = JSON.parse(localStorage.getItem(mKey)); } catch (e) { M = null; }
+  M = M || { versi:1, siswa, diperbarui:'', isian:{}, kuis:null };
+  M.siswa = siswa;
+  // Isian lama (sebelum ada masuk murid) dipindahkan sekali ke murid pertama, lalu dihapus.
+  if (!store.get('migrasi')) {
+    muridEls.forEach(el => {
+      const v = store.get(el.id);
+      if (v === null) return;
+      if (!(el.id in M.isian)) M.isian[el.id] = el.type === 'checkbox' ? v === '1' : v;
+      try { localStorage.removeItem('jalurcerna:' + el.id); } catch (e) {}
+    });
+    store.set('migrasi', '1');
+  }
+  simpanM(); store.set('murid', mKey);
+}
 
 /* ---------- akses guru/murid ---------- */
 // Hanya penyaring tampilan di situs statis, bukan pengaman: isi bagian guru tetap ada di sumber halaman.
@@ -1617,11 +1712,34 @@ const root = document.documentElement, formGuru = $('#form-guru'), kodeMsg = $('
 function setPeran(p){
   store.set('peran', p);
   if (p) root.dataset.akses = p; else delete root.dataset.akses;
-  $('#akses-lbl').textContent = p === 'guru' ? 'Guru' : p === 'murid' ? 'Murid' : '';
+  if (p !== 'murid') M = null;
+  $('#akses-lbl').textContent = p === 'guru' ? 'Guru' : M ? `${M.siswa.kelas} · ${M.siswa.nama}` : '';
+  if (p) { muatIsian(); obsSum(); qStart(false); }
 }
-setPeran(root.dataset.akses || '');
+if (root.dataset.akses === 'murid') {
+  try { M = JSON.parse(localStorage.getItem(store.get('murid'))); mKey = store.get('murid'); } catch (e) { M = null; }
+  if (!M || !M.siswa) { M = null; delete root.dataset.akses; }
+}
 const masuk = p => { setPeran(p); $('#cp').scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth' }); };
-$('#masuk-murid').addEventListener('click', () => masuk('murid'));
+const formMurid = $('#form-murid'), muridMsg = $('#murid-msg');
+$('#masuk-murid').addEventListener('click', e => {
+  formMurid.hidden = false; e.currentTarget.setAttribute('aria-expanded', 'true');
+  if (M) { $('#m-nama').value = M.siswa.nama; $('#m-kelas').value = M.siswa.kelas; $('#m-absen').value = +M.siswa.absen; $('#m-kelompok').value = M.siswa.kelompok; }
+  $('#m-nama').focus();
+});
+formMurid.addEventListener('submit', e => {
+  e.preventDefault();
+  const nama = $('#m-nama').value.trim().replace(/\s+/g, ' '), kelas = $('#m-kelas').value.trim().toUpperCase(), absen = $('#m-absen').value.trim();
+  const salah = !slug(nama) ? ['#m-nama', 'Tulis nama lengkapmu (huruf biasa).']
+    : !slug(kelas) ? ['#m-kelas', 'Tulis kelasmu, misalnya VIII-A.']
+    : !/^\d{1,2}$/.test(absen) || +absen < 1 ? ['#m-absen', 'Nomor absen berupa angka 1 sampai 99.'] : null;
+  $$('input', formMurid).forEach(i => i.removeAttribute('aria-invalid'));
+  if (salah) { muridMsg.textContent = salah[1]; $(salah[0]).setAttribute('aria-invalid', 'true'); $(salah[0]).focus(); return; }
+  muridMsg.textContent = '';
+  masukMurid({ nama, kelas, absen: String(+absen).padStart(2, '0'), kelompok: $('#m-kelompok').value.trim() });
+  formMurid.hidden = true; $('#masuk-murid').setAttribute('aria-expanded', 'false');
+  masuk('murid');
+});
 $('#masuk-guru').addEventListener('click', e => { formGuru.hidden = false; e.currentTarget.setAttribute('aria-expanded', 'true'); $('#kode-guru').focus(); });
 formGuru.addEventListener('submit', async e => {
   e.preventDefault();
@@ -1727,10 +1845,11 @@ function qRender(focus){
 function qResult(){
   const score = res.filter(Boolean).length;
   const best = Math.max(score, +(store.get('best') || 0));
-  store.set('best', String(best));
+  if (M) { M.kuis = { skor: score, dari: qs.length, jawaban: qs.map(q => q.type === 'order' ? q.picked.join(' → ') : q.sh[q.chosen].t) }; simpanM(); }
+  else store.set('best', String(best));
   const msg = score >= 10 ? 'Penguasaanmu sangat baik.' : score >= 7 ? 'Sudah baik. Tinjau lagi materi pada soal yang terlewat.' : 'Pelajari lagi materi pada soal yang terlewat, lalu ulangi kuis.';
   const missed = qs.map((q, i) => ({ q, i })).filter(x => !res[x.i]);
-  qBox.innerHTML = `<div class="q-head"><div class="q-count"><span>Hasil kuis</span><span>Skor terbaik di perangkat ini: ${best}/${qs.length}</span></div><div class="segs" aria-hidden="true">${qs.map((_, i) => `<i class="${res[i] ? 'ok' : 'no'}"></i>`).join('')}</div></div>
+  qBox.innerHTML = `<div class="q-head"><div class="q-count"><span>Hasil kuis</span><span>${M ? 'Tersimpan di lembar jawabanmu' : `Skor terbaik di perangkat ini: ${best}/${qs.length}`}</span></div><div class="segs" aria-hidden="true">${qs.map((_, i) => `<i class="${res[i] ? 'ok' : 'no'}"></i>`).join('')}</div></div>
     <p class="q-score" tabindex="-1">${score}<span>/${qs.length}</span></p>
     <p class="q-text">${msg}</p>
     ${missed.length ? `<div class="st-block"><h4>Soal yang perlu ditinjau</h4><ul class="missed">${missed.map(({ q, i }) => `<li><span>${i + 1}. ${q.q}</span><button class="linkish" type="button" data-go="${q.organ}">Buka ${O[q.organ].short}</button></li>`).join('')}</ul></div>` : ''}
@@ -1752,7 +1871,52 @@ qBox.addEventListener('click', e => {
   if (e.target.closest('#q-next')) { if (qi < qs.length - 1) { qi++; qRender('q'); } else qResult(); return; }
   if (e.target.closest('#q-again')) { qStart('q'); }
 });
-qStart(false);
+setPeran(root.dataset.akses || '');
+
+/* ---------- lembar jawaban murid (dicetak/disimpan sebagai PDF lewat window.print) ---------- */
+const KOSONG = '<span class="lb-kosong">(belum diisi)</span>';
+const nilai = el => { const v = M.isian[el.id]; return el.type === 'checkbox' ? (v ? '☑' : '☐') : (v && String(v).trim() ? esc(String(v)) : KOSONG); };
+const teksLabel = el => { if (el.getAttribute('aria-label')) return el.getAttribute('aria-label'); const c = el.labels[0].cloneNode(true); $$('input,textarea,select,.pill,.q', c).forEach(x => x.remove()); return c.textContent.replace(/\s+/g, ' ').trim(); };
+function blokIsian(els){
+  let html = '', tbl = null;
+  els.forEach(el => {
+    const t = el.closest('table');
+    if (t) {
+      if (t !== tbl) { const ths = $$('thead th', t), cap = t.closest('.tbl-wrap').previousElementSibling; html += `${cap && cap.tagName === 'P' ? `<h3>${esc(cap.textContent.trim())}</h3>` : ''}<table><thead><tr><th>${esc(ths[0].textContent)}</th><th>${esc(ths[ths.length - 1].textContent)}</th></tr></thead><tbody>`; tbl = t; }
+      html += `<tr><th scope="row">${esc(el.closest('tr').querySelector('th').textContent)}</th><td>${nilai(el)}</td></tr>`;
+      const next = els[els.indexOf(el) + 1];
+      if (!next || next.closest('table') !== t) { html += '</tbody></table>'; tbl = null; }
+    } else if (el.tagName === 'TEXTAREA') html += `<div class="lb-q"><p><b>${esc(teksLabel(el))}</b></p><div class="lb-a">${nilai(el)}</div></div>`;
+    else html += `<p class="lb-q">${el.type === 'checkbox' ? `${nilai(el).slice(0, 1)} ${esc(teksLabel(el))}` : `<b>${esc(teksLabel(el))}:</b> ${nilai(el)}`}</p>`;
+  });
+  return html;
+}
+function buatLembar(){
+  const s = M.siswa, refl = muridEls.filter(el => /^f5-r/.test(el.id)), lkpd = muridEls.filter(el => el.closest('#sintaks') && !refl.includes(el));
+  const works = [...new Set(lkpd.map(el => el.closest('.work')))];
+  const esai = $$('#asesmen .soal').map(d => { const c = d.cloneNode(true); const el = $('[data-save]', d); $('label', c).remove(); return `<div class="lb-q">${c.innerHTML}<div class="lb-a">${nilai(el)}</div></div>`; }).join('');
+  const k = M.kuis;
+  const kuis = k ? `<p><b>Skor: ${k.skor} dari ${k.dari}</b></p><table><thead><tr><th>No.</th><th>Soal</th><th>Jawaban terpilih</th><th>Hasil</th></tr></thead><tbody>${QZ.map((q, i) => { const j = k.jawaban[i] || ''; const ok = j === (q.type === 'order' ? q.items.join(' → ') : q.opts[0]); return `<tr><td>${i + 1}</td><td>${q.q}</td><td>${esc(j) || KOSONG}</td><td class="lb-h">${ok ? '✓ Benar' : '✗ Salah'}</td></tr>`; }).join('')}</tbody></table>` : `<p>${KOSONG.replace('belum diisi', 'kuis belum dikerjakan')}</p>`;
+  const tgl = new Date().toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric' });
+  $('#lb-doc').innerHTML = `<header class="lb-kop"><img src="aset/logo-unja.png" alt="Logo Universitas Jambi" width="64" height="64"><div><h1>Jalur Cerna · Sistem Pencernaan Manusia</h1><p>Lembar Jawaban Murid · IPA Kelas VIII</p></div></header>
+    <dl class="lb-id"><div><dt>Nama</dt><dd>${esc(s.nama)}</dd></div><div><dt>Kelas</dt><dd>${esc(s.kelas)}</dd></div><div><dt>No. absen</dt><dd>${esc(s.absen)}</dd></div><div><dt>Kelompok</dt><dd>${s.kelompok ? esc(s.kelompok) : '–'}</dd></div><div><dt>Tanggal</dt><dd>${tgl}</dd></div></dl>
+    <h2>A. LKPD</h2>${works.map(w => `<h3>${esc($('h3', w).textContent)}</h3>${blokIsian(lkpd.filter(el => el.closest('.work') === w))}`).join('')}
+    <h2>B. Soal Esai Berpikir Kritis</h2>${esai}
+    <h2>C. Hasil Kuis</h2>${kuis}
+    <h2>D. Refleksi Diri</h2>${blokIsian(refl)}`;
+}
+const lembar = $('#lembar');
+let judulAsli = document.title, pemicu = null;
+$$('[data-unduh]').forEach(b => b.addEventListener('click', () => { if (!M) return; pemicu = b; buatLembar(); lembar.hidden = false; root.dataset.lembar = ''; $('#lb-cetak').focus(); }));
+const tutupLembar = () => { lembar.hidden = true; delete root.dataset.lembar; if (pemicu) pemicu.focus(); };
+$('#lb-tutup').addEventListener('click', tutupLembar);
+lembar.addEventListener('keydown', e => { if (e.key === 'Escape') tutupLembar(); });
+$('#lb-cetak').addEventListener('click', () => {
+  judulAsli = document.title;
+  document.title = `Jawaban Jalur Cerna - ${M.siswa.nama} - ${M.siswa.kelas} - ${M.siswa.absen}`; // jadi nama berkas saran saat Simpan sebagai PDF
+  window.print();
+});
+addEventListener('afterprint', () => { document.title = judulAsli; });
 
 /* ---------- scroll spy ---------- */
 const links = $$('.nav a');
